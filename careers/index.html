@@ -1400,7 +1400,7 @@ body.apply-modal-open{overflow:hidden}
     <p class="apply-modal-kicker">Apply</p>
     <h2 class="type-h2 apply-modal-title" id="applyModalTitle">Join the Jankal team</h2>
     <p class="apply-modal-lead">Share your details and we will get back to you about open roles and collaboration.</p>
-    <div class="apply-form-success" id="applyFormSuccess" aria-live="polite">Thank you. Your application details are ready to send. If your email client did not open, write to info@jankal.in.</div>
+    <div class="apply-form-success" id="applyFormSuccess" aria-live="polite">Thank you. We have received your application. Please email your resume to info@jankal.in.</div>
     <form class="apply-form" id="applyForm" novalidate>
       <div class="apply-form-row">
         <div class="apply-field">
@@ -1436,7 +1436,7 @@ body.apply-modal-open{overflow:hidden}
         <label for="applyMessage">Message</label>
         <textarea id="applyMessage" name="message" placeholder="Briefly introduce yourself and why you want to join"></textarea>
     </div>
-      <p class="apply-form-note">Please attach your resume when the email draft opens, or send it separately to info@jankal.in.</p>
+      <p class="apply-form-note">After you submit, please email your resume to info@jankal.in.</p>
       <div class="apply-form-actions">
         <button class="btn btn-gold" type="submit">Submit application</button>
         <button class="btn btn-ghost" type="button" id="applyModalCancel" style="color:var(--ink);border-color:rgba(26,42,58,.25)">Cancel</button>
@@ -1527,27 +1527,24 @@ body.apply-modal-open{overflow:hidden}
     var exp = document.getElementById("applyExp").value.trim();
     var message = document.getElementById("applyMessage").value.trim();
 
-    var subject = "Job Application - " + role + " - " + name;
-    var body = [
-      "Name: " + name,
-      "Email: " + email,
-      "Phone: " + phone,
-      "Position: " + role,
-      "Experience: " + (exp || "-"),
-      "",
-      "Message:",
-      message || "-",
-      "",
-      "(Please attach resume)"
-    ].join("\\n");
-
-    var mailto = "mailto:info@jankal.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    window.location.href = mailto;
-    if (success) {
-      form.style.display = "none";
-      success.classList.add("show");
-    }
-    setTimeout(closeModal, 2200);
+    var note = form.querySelector(".apply-form-note");
+    var btn = form.querySelector("button[type=submit]");
+    var payload = { form_type: "career", name: name, phone: phone, email: email, role: role, experience: exp, message: message, page: location.href };
+    btn.disabled = true; btn.textContent = "Sending...";
+    fetch("https://emailjsfuntions-428145106157.asia-south1.run.app/jankal-enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); })
+      .then(function(){
+        form.reset();
+        if (success) {
+          form.style.display = "none";
+          success.classList.add("show");
+        }
+        setTimeout(closeModal, 4000);
+      })
+      .catch(function(){
+        if (note) note.textContent = "Sorry, your application wasn't sent. Please try again, or write to info@jankal.in.";
+      })
+      .then(function(){ btn.disabled = false; btn.textContent = "Submit application"; });
   });
 })();
 </script>
@@ -1557,7 +1554,7 @@ body.apply-modal-open{overflow:hidden}
   if (window.__jankalSiteNavBooted) return;
   window.__jankalSiteNavBooted = true;
 
-  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
+  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a><a href="/steller.html#virtual-tour">3 BHK Virtual Tours</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
 
   function markActive(menu){
     var path = location.pathname.replace(/\/$/, "") || "/";
@@ -1601,10 +1598,10 @@ body.apply-modal-open{overflow:hidden}
       menu.id = "siteMenu";
       document.body.appendChild(menu);
     }
-    if (menu.dataset.menuV !== "pages-v7" || !menu.querySelector(".site-menu-panel")) {
+    if (menu.dataset.menuV !== "pages-v8" || !menu.querySelector(".site-menu-panel")) {
       menu.className = "site-menu";
       menu.innerHTML = MENU_INNER;
-      menu.dataset.menuV = "pages-v7";
+      menu.dataset.menuV = "pages-v8";
       menu.dataset.bound = "";
     }
     menu.hidden = false;
@@ -1725,24 +1722,39 @@ body.apply-modal-open{overflow:hidden}
 (function(){
   if (window.__jkFooterForm) return;
   window.__jkFooterForm = true;
+  var JK_ENDPOINT = "https://emailjsfuntions-428145106157.asia-south1.run.app/jankal-enquiry";
   document.querySelectorAll("[data-jk-footer-form]").forEach(function(form){
     var note = form.querySelector(".jk-footer-note");
+    var btn = form.querySelector(".jk-footer-submit");
+    function say(text, cls){ if (note) { note.textContent = text; note.className = "jk-footer-note " + cls; } }
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      var name = (form.name && form.name.value || "").trim();
-      var phone = (form.phone && form.phone.value || "").trim();
+      var F = form.elements;
+      var name = (F.name && F.name.value || "").trim();
+      var phone = (F.phone && F.phone.value || "").trim();
       if (!name || !phone) {
-        if (note) {
-          note.textContent = "Please add your name and a phone number so we can call you back.";
-          note.className = "jk-footer-note is-error";
-        }
+        say("Please add your name and a phone number so we can call you back.", "is-error");
         return;
       }
-      if (note) {
-        note.textContent = "Thank you, " + name.split(" ")[0] + ". We'll call " + phone + " within one working day.";
-        note.className = "jk-footer-note is-success";
-      }
-      form.reset();
+      var payload = {
+        form_type: "footer",
+        name: name,
+        phone: phone,
+        email: (F.email && F.email.value || "").trim(),
+        message: (F.message && F.message.value || "").trim(),
+        page: location.href
+      };
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      fetch(JK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); })
+        .then(function(){
+          say("Thank you, " + name.split(" ")[0] + ". We'll call " + phone + " within one working day.", "is-success");
+          form.reset();
+        })
+        .catch(function(){
+          say("Sorry, your details weren't sent. Please try again, or call us on +91 97407 02358.", "is-error");
+        })
+        .then(function(){ if (btn) { btn.disabled = false; btn.textContent = "Submit"; } });
     });
   });
 })();

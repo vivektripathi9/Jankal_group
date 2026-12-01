@@ -2452,6 +2452,81 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
   .ovx__stats li:last-child{grid-column:1 / -1}
 }
 </style>
+<style id="vtour-style">
+/* ===== 3D virtual tours section (Stellar Heights) ===== */
+.vtour{padding:clamp(64px,8vw,110px) 0;background:#fff}
+.vtour > .wrap{width:min(1200px,calc(100% - 2rem));margin:0 auto}
+.vtour .section-head{text-align:center;margin:0 auto clamp(26px,3.5vw,40px);max-width:760px}
+.vtour .section-head::before{margin:0 auto 22px}
+.vtour .section-head p{margin:14px auto 0}
+.vtour-label{display:block;text-align:center;margin:0 0 12px;font:500 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted,#5F6B7D)}
+.vtour-tabs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 0 20px;padding:3px 3px 6px;scroll-snap-type:x mandatory}
+.vtour-tabs::-webkit-scrollbar{display:none}
+.vtour-tab:first-child{margin-left:auto}.vtour-tab:last-child{margin-right:auto}
+.vtour-tab{flex:0 0 184px;scroll-snap-align:center;display:flex;flex-direction:column;padding:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--stone,#DBDAD5);background:#fff;color:var(--navy,#12203D);cursor:pointer;font-family:var(--sans);text-align:left;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.vtour-tab img{display:block;width:100%!important;height:132px!important;max-width:none;object-fit:cover;background:#fff;border-bottom:1px solid #eee;transition:transform .4s ease}
+.vtour-tab:hover{border-color:var(--gold,#AF8344);transform:translateY(-2px)}
+.vtour-tab:hover img{transform:scale(1.04)}
+.vtour-tab-txt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:11px 13px 12px}
+.vtour-tab-txt b{font-weight:600;font-size:1rem;white-space:nowrap;color:var(--navy,#12203D)}
+.vtour-tab-txt span{font-size:.78rem;white-space:nowrap;color:var(--muted,#5F6B7D)}
+.vtour-tab[aria-selected="true"]{border-color:var(--gold,#AF8344);box-shadow:0 0 0 3px rgba(175,131,68,.2)}
+.vtour-tab[aria-selected="true"] .vtour-tab-txt{background:var(--gold,#AF8344)}
+.vtour-tab[aria-selected="true"] .vtour-tab-txt b,.vtour-tab[aria-selected="true"] .vtour-tab-txt span{color:#fff}
+.vtour-stage{position:relative;width:100%;max-width:980px;aspect-ratio:16/9;max-height:72vh;margin:0 auto;border-radius:20px;overflow:hidden;background:#0e1620;isolation:isolate;box-shadow:0 24px 60px rgba(18,32,61,.18)}
+.vtour-stage:fullscreen,.vtour-stage:-webkit-full-screen{max-height:none;border-radius:0}
+.vtour-poster{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transition:opacity .5s ease}
+.vtour-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,48,.05),rgba(12,23,48,.6));transition:opacity .5s ease}
+.vtour-start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;border:0;background:transparent;color:#fff;cursor:pointer;font:inherit;padding:16px;text-align:center}
+.vtour-play{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#AF8344);animation:vtourPulse 2.2s ease-out infinite;transition:transform .2s ease}
+.vtour-start:hover .vtour-play{transform:scale(1.07)}
+.vtour-play svg{width:24px;height:24px;margin-left:3px;fill:#fff}
+@keyframes vtourPulse{0%{box-shadow:0 0 0 0 rgba(175,131,68,.55)}100%{box-shadow:0 0 0 22px rgba(175,131,68,0)}}
+.vtour-start strong{font:500 1rem/1.2 var(--sans);letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.vtour-start small{font:400 .74rem/1.3 var(--sans);color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.vtour-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s ease;background:#0e1620}
+.vtour-loader{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:12px;text-align:center;padding:16px;pointer-events:none;background:rgba(12,23,48,.45)}
+.vtour-ring{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold-soft,#C9A26B);animation:vtourSpin 1s linear infinite}
+@keyframes vtourSpin{to{transform:rotate(360deg)}}
+.vtour-loader p{margin:0;font:400 .82rem/1.5 var(--sans);color:#fff;max-width:300px}
+.vtour-stage.is-loading .vtour-loader{display:grid}
+.vtour-stage.is-loading .vtour-start,.vtour-stage.is-ready .vtour-start{display:none}
+.vtour-stage.is-ready .vtour-frame{opacity:1}
+.vtour-stage.is-ready .vtour-poster,.vtour-stage.is-ready .vtour-shade,.vtour-stage.is-ready .vtour-loader{opacity:0}
+.vtour-tools{position:absolute;top:10px;left:10px;display:none;gap:6px;z-index:2}
+.vtour-stage.is-loading .vtour-tools,.vtour-stage.is-ready .vtour-tools{display:flex}
+.vtour-tool{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(12,23,48,.72);color:#fff;cursor:pointer;font:500 .7rem/1 var(--sans);letter-spacing:.04em}
+.vtour-tool:hover{background:var(--gold,#AF8344);border-color:var(--gold,#AF8344)}
+.vtour-tool svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.vtour-help{text-align:center;margin:14px 0 0;font:400 .8rem/1.6 var(--sans);color:var(--muted,#5F6B7D)}
+.vtour-help b{color:var(--gold,#AF8344);font-weight:500}
+.vtour-film{display:flex;align-items:center;gap:16px;width:min(620px,100%);margin:28px auto 0;padding:12px;border-radius:16px;border:1px solid var(--stone,#DBDAD5);background:#fff;color:var(--navy,#12203D);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .2s ease,box-shadow .2s ease}
+.vtour-film:hover{border-color:var(--gold,#AF8344);box-shadow:0 10px 30px rgba(18,32,61,.08)}
+.vtour-film-thumb{position:relative;flex:0 0 150px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--navy,#12203D)}
+.vtour-film-thumb img{width:100%!important;height:100%!important;max-width:none;object-fit:cover;display:block}
+.vtour-film-thumb i{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#AF8344)}
+.vtour-film-thumb svg{width:14px;height:14px;margin-left:2px;fill:#fff}
+.vtour-film strong{display:block;font:500 1.35rem/1.15 var(--serif);color:var(--navy,#12203D)}
+.vtour-film small{display:block;margin-top:4px;font:400 .82rem/1.5 var(--sans);color:var(--muted,#5F6B7D)}
+.vtour-modal{position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:rgba(5,10,20,.88);padding:16px}
+.vtour-modal.open{display:grid}
+.vtour-modal-box{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:12px;overflow:visible;background:#000}
+.vtour-modal-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
+.vtour-modal-x{position:absolute;top:-44px;right:0;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#12203D;cursor:pointer;font-size:20px;line-height:1}
+@media (max-width:600px){
+  .vtour-tab{flex-basis:148px}
+  .vtour-tab img{height:108px!important}
+  .vtour-tab-txt{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px 10px}
+  .vtour-tab-txt b{font-size:.95rem}.vtour-tab-txt span{font-size:.72rem}
+  .vtour-stage{aspect-ratio:4/3;max-height:none;border-radius:16px}
+  .vtour-play{width:56px;height:56px}
+  .vtour-start strong{font-size:.92rem}
+  .vtour-film{gap:12px;padding:10px}
+  .vtour-film-thumb{flex-basis:112px}
+  .vtour-film strong{font-size:1.15rem}
+}
+</style>
+<link rel="preconnect" href="https://surbhi-infotech.s3.ap-south-1.amazonaws.com"/>
 </head>
 <body>
 
@@ -2475,6 +2550,26 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
     <img src="/assets/stellar-hero-desktop.jpg" alt="Stellar Heights. Modern residences with spacious layouts in Sarjapur." class="hero__img">
   </picture>
   <span class="hero__chip hero__chip--right">RERA PRM/KA/RERA/1251/308/PR/220126/008422</span>
+</section>
+
+<!-- PROJECT OVERVIEW -->
+<section class="ovx" id="project">
+  <div class="ovx__wrap">
+    <p class="ovx__eyebrow">Land &amp; project</p>
+    <h2 class="ovx__title">Project Overview</h2>
+    <p class="ovx__lead">A community on Sarjapura-Attibele Road, Bengaluru, beside Indus International School.</p>
+    <div class="ovx__rule" aria-hidden="true"></div>
+    <p class="ovx__exclusive">Exclusively</p>
+    <p class="ovx__hero"><span class="ovx__hero-num">3</span> <span class="ovx__hero-bhk">BHK</span></p>
+    <p class="ovx__area">1655 - 1990 sq ft</p>
+    <ul class="ovx__stats">
+      <li><span class="ovx__idx">01</span><strong>2 acres</strong><span>total land area</span></li>
+      <li><span class="ovx__idx">02</span><strong>250 sq ft</strong><span>spacious balcony</span></li>
+      <li><span class="ovx__idx">03</span><strong>G + 10</strong><span>floors</span></li>
+      <li><span class="ovx__idx">04</span><strong>70%</strong><span>open space</span></li>
+      <li><span class="ovx__idx">05</span><strong>100%</strong><span>Vastu compliant</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- LOCATION -->
@@ -2565,26 +2660,6 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
       <img src="assets/stellar-building-eternity.jpg" alt="Stellar Heights residences" width="1080" height="1350">
       
     </figure>
-  </div>
-</section>
-
-<!-- PROJECT OVERVIEW -->
-<section class="ovx" id="project">
-  <div class="ovx__wrap">
-    <p class="ovx__eyebrow">Land &amp; project</p>
-    <h2 class="ovx__title">Project Overview</h2>
-    <p class="ovx__lead">A community on Sarjapura-Attibele Road, Bengaluru, beside Indus International School.</p>
-    <div class="ovx__rule" aria-hidden="true"></div>
-    <p class="ovx__exclusive">Exclusively</p>
-    <p class="ovx__hero"><span class="ovx__hero-num">3</span> <span class="ovx__hero-bhk">BHK</span></p>
-    <p class="ovx__area">1655 - 1990 sq ft</p>
-    <ul class="ovx__stats">
-      <li><span class="ovx__idx">01</span><strong>2 acres</strong><span>total land area</span></li>
-      <li><span class="ovx__idx">02</span><strong>250 sq ft</strong><span>spacious balcony</span></li>
-      <li><span class="ovx__idx">03</span><strong>G + 10</strong><span>floors</span></li>
-      <li><span class="ovx__idx">04</span><strong>70%</strong><span>open space</span></li>
-      <li><span class="ovx__idx">05</span><strong>100%</strong><span>Vastu compliant</span></li>
-    </ul>
   </div>
 </section>
 
@@ -2767,6 +2842,44 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
       </div>
   </div>
 </section>
+
+<!-- 3D VIRTUAL TOURS -->
+<section class="vtour" id="virtual-tour" aria-labelledby="vtour-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="vtour-title" class="type-h2 h-serif">Walk Through Your Future Home</h2>
+      <p>Choose a flat type, press play and explore every room in 3D, right from your screen.</p>
+    </div>
+    <span class="vtour-label">Choose a flat type</span>
+    <div class="vtour-tabs" role="tablist" aria-label="Flat types">
+        <button class="vtour-tab" type="button" role="tab" data-flat="a1" aria-selected="false"><img src="/virtual-tour/thumbs/type-a1.webp" alt="Type A1 floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type A1</b><span>1,830 sq ft</span></span></button>
+        <button class="vtour-tab" type="button" role="tab" data-flat="b1" aria-selected="false"><img src="/virtual-tour/thumbs/type-b1.webp" alt="Type B1 floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type B1</b><span>1,690 sq ft</span></span></button>
+        <button class="vtour-tab" type="button" role="tab" data-flat="c" aria-selected="false"><img src="/virtual-tour/thumbs/type-c.webp" alt="Type C floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type C</b><span>1,905 sq ft</span></span></button>
+        <button class="vtour-tab" type="button" role="tab" data-flat="d" aria-selected="false"><img src="/virtual-tour/thumbs/type-d.webp" alt="Type D floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type D</b><span>1,990 sq ft</span></span></button>
+        <button class="vtour-tab" type="button" role="tab" data-flat="e" aria-selected="true"><img src="/virtual-tour/thumbs/type-e.webp" alt="Type E floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type E</b><span>1,815 sq ft</span></span></button>
+    </div>
+    <div class="vtour-stage" id="vtStage">
+      <img class="vtour-poster" id="vtPoster" src="https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-15_type-e/assets/cover.jpg" alt="Stellar Heights Type E floor plan" width="1600" height="900" loading="lazy" decoding="async" />
+      <div class="vtour-shade" aria-hidden="true"></div>
+      <button class="vtour-start" type="button" id="vtStart">
+        <span class="vtour-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        <strong id="vtStartLabel">Start the Type E 3D tour</strong>
+        <small>Works on phone and computer · Best on Wi-Fi</small>
+      </button>
+      <div class="vtour-loader" aria-live="polite"><div class="vtour-ring" aria-hidden="true"></div><p id="vtLoadMsg">Opening the home in 3D…</p></div>
+      <div class="vtour-tools">
+        <button class="vtour-tool" type="button" id="vtFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+        <button class="vtour-tool" type="button" id="vtClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button>
+      </div>
+    </div>
+    <p class="vtour-help"><b>Drag</b> to look around · <b>Click the floor</b> to walk · <b>Room menu</b> (top right) jumps between rooms · Furniture shown is for illustration only.</p>
+    <button class="vtour-film" type="button" id="vtFilmBtn">
+      <span class="vtour-film-thumb"><img src="https://drive.google.com/thumbnail?id=1pXaaJEfxme3zleK05IBcaT8Y7DrKnP30&amp;sz=w480" alt="" loading="lazy" decoding="async" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></span>
+      <span><strong>Watch the Jankal film</strong><small>Get to know Jankal Group and our promise of Building for Eternity.</small></span>
+    </button>
+  </div>
+</section>
+<div class="vtour-modal" id="vtModal" role="dialog" aria-modal="true" aria-label="Jankal film"><div class="vtour-modal-box"><button class="vtour-modal-x" type="button" id="vtModalX" aria-label="Close film">&times;</button></div></div>
 
 <!-- AMENITIES -->
 <section class="amenities amenities--lead" id="amenities">
@@ -3394,7 +3507,7 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
   if (window.__jankalSiteNavBooted) return;
   window.__jankalSiteNavBooted = true;
 
-  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
+  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a><a href="/steller.html#virtual-tour">3 BHK Virtual Tours</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
 
   function markActive(menu){
     var path = location.pathname.replace(/\/$/, "") || "/";
@@ -3438,10 +3551,10 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
       menu.id = "siteMenu";
       document.body.appendChild(menu);
     }
-    if (menu.dataset.menuV !== "pages-v7" || !menu.querySelector(".site-menu-panel")) {
+    if (menu.dataset.menuV !== "pages-v8" || !menu.querySelector(".site-menu-panel")) {
       menu.className = "site-menu";
       menu.innerHTML = MENU_INNER;
-      menu.dataset.menuV = "pages-v7";
+      menu.dataset.menuV = "pages-v8";
       menu.dataset.bound = "";
     }
     menu.hidden = false;
@@ -3538,28 +3651,127 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
 (function(){
   if (window.__jkFooterForm) return;
   window.__jkFooterForm = true;
+  var JK_ENDPOINT = "https://emailjsfuntions-428145106157.asia-south1.run.app/jankal-enquiry";
   document.querySelectorAll("[data-jk-footer-form]").forEach(function(form){
     var note = form.querySelector(".jk-footer-note");
+    var btn = form.querySelector(".jk-footer-submit");
+    function say(text, cls){ if (note) { note.textContent = text; note.className = "jk-footer-note " + cls; } }
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      var name = (form.name && form.name.value || "").trim();
-      var phone = (form.phone && form.phone.value || "").trim();
+      var F = form.elements;
+      var name = (F.name && F.name.value || "").trim();
+      var phone = (F.phone && F.phone.value || "").trim();
       if (!name || !phone) {
-        if (note) {
-          note.textContent = "Please add your name and a phone number so we can call you back.";
-          note.className = "jk-footer-note is-error";
-        }
+        say("Please add your name and a phone number so we can call you back.", "is-error");
         return;
       }
-      if (note) {
-        note.textContent = "Thank you, " + name.split(" ")[0] + ". We'll call " + phone + " within one working day.";
-        note.className = "jk-footer-note is-success";
-      }
-      form.reset();
+      var payload = {
+        form_type: "footer",
+        name: name,
+        phone: phone,
+        email: (F.email && F.email.value || "").trim(),
+        message: (F.message && F.message.value || "").trim(),
+        page: location.href
+      };
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      fetch(JK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); })
+        .then(function(){
+          say("Thank you, " + name.split(" ")[0] + ". We'll call " + phone + " within one working day.", "is-success");
+          form.reset();
+        })
+        .catch(function(){
+          say("Sorry, your details weren't sent. Please try again, or call us on +91 97407 02358.", "is-error");
+        })
+        .then(function(){ if (btn) { btn.disabled = false; btn.textContent = "Submit"; } });
     });
   });
 })();
 </script>
 
+<script id="vtour-script">
+(function(){
+  var FLATS = {"a1": {"type": "A1", "flat": "01", "area": 1830, "url": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-01_type-a1/index.html", "cover": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-01_type-a1/assets/cover.jpg"}, "b1": {"type": "B1", "flat": "10", "area": 1690, "url": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-10_type-b1/index.html", "cover": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-10_type-b1/assets/cover.jpg"}, "c": {"type": "C", "flat": "14", "area": 1905, "url": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-14_type-c/index.html", "cover": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-14_type-c/assets/cover.jpg"}, "d": {"type": "D", "flat": "13", "area": 1990, "url": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-13_type-d/index.html", "cover": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-13_type-d/assets/cover.jpg"}, "e": {"type": "E", "flat": "15", "area": 1815, "url": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-15_type-e/index.html", "cover": "https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-15_type-e/assets/cover.jpg"}};
+  var FILM = "https://drive.google.com/file/d/1pXaaJEfxme3zleK05IBcaT8Y7DrKnP30/preview";
+  var stage=document.getElementById("vtStage"); if(!stage) return;
+  var $=function(id){return document.getElementById(id)};
+  var poster=$("vtPoster"), start=$("vtStart"), msg=$("vtLoadMsg"), tabsEl=document.querySelector(".vtour-tabs");
+  var cur="e", frame=null, timers=[], warmed={};
+  function slow(){ var c=navigator.connection; return !!(c&&(c.saveData||/2g/.test(c.effectiveType||""))); }
+  function dir(k){ return FLATS[k].url.replace(/index\.html$/,""); }
+  /* Warm-up: start fetching the 3D engine once the section is near the screen, and the big model files when the visitor shows intent. */
+  function pre(k,heavy){
+    var key=k+(heavy?"h":"l"); if(warmed[key]||slow()) return; warmed[key]=1;
+    var files=heavy?["assets/faces.buf","assets/normals.buf","assets/meshes.buf","assets/transforms.buf"]:["assets/webwalk/walk.min.js","assets/scene.json"];
+    files.forEach(function(f){ var l=document.createElement("link"); l.rel="prefetch"; l.href=dir(k)+f; document.head.appendChild(l); });
+  }
+  function clearT(){ timers.forEach(clearTimeout); timers=[]; }
+  function render(scroll){
+    var d=FLATS[cur];
+    $("vtStartLabel").textContent="Start the Type "+d.type+" 3D tour";
+    poster.src=d.cover; poster.alt="Stellar Heights Type "+d.type+" floor plan";
+    document.querySelectorAll(".vtour-tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.flat===cur?"true":"false"); });
+    var on=document.querySelector('.vtour-tab[data-flat="'+cur+'"]');
+    if(scroll&&tabsEl&&on&&tabsEl.scrollWidth>tabsEl.clientWidth){ tabsEl.scrollTo({left:on.offsetLeft-tabsEl.offsetLeft-(tabsEl.clientWidth-on.offsetWidth)/2,behavior:"smooth"}); }
+  }
+  function full(){
+    if(document.fullscreenElement||document.webkitFullscreenElement){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); return; }
+    var fn=stage.requestFullscreen||stage.webkitRequestFullscreen;
+    if(fn){ try{ var p=fn.call(stage); if(p&&p.then) p.then(function(){ try{ screen.orientation.lock("landscape").catch(function(){}); }catch(e){} }).catch(function(){}); }catch(e){} }
+  }
+  function open(){
+    clearT(); pre(cur,false); pre(cur,true);
+    if(!frame){
+      frame=document.createElement("iframe");
+      frame.className="vtour-frame"; frame.title="3D walkthrough";
+      frame.allow="fullscreen; autoplay; xr-spatial-tracking; gyroscope; accelerometer";
+      frame.setAttribute("allowfullscreen","");
+      frame.addEventListener("load",function(){ if(!frame) return; timers.push(setTimeout(function(){ stage.classList.remove("is-loading"); stage.classList.add("is-ready"); },900)); });
+      stage.appendChild(frame);
+    }
+    stage.classList.remove("is-ready"); stage.classList.add("is-loading");
+    msg.textContent="Opening Type "+FLATS[cur].type+" in 3D…";
+    timers.push(setTimeout(function(){ msg.textContent="Still loading. 3D homes can take a little longer on mobile data…"; },9000));
+    frame.src=FLATS[cur].url+"#autoplay";
+    if(window.matchMedia("(max-width:600px)").matches) full();
+  }
+  function shut(){
+    clearT();
+    if(frame){ frame.src="about:blank"; frame.remove(); frame=null; }
+    if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    stage.classList.remove("is-loading","is-ready");
+  }
+  document.querySelectorAll(".vtour-tab").forEach(function(t){
+    t.addEventListener("pointerenter",function(){ pre(t.dataset.flat,false); },{passive:true});
+    t.addEventListener("click",function(){
+      if(t.dataset.flat===cur) return;
+      var wasOpen=!!frame; shut(); cur=t.dataset.flat; render(true);
+      if(wasOpen) open();
+    });
+  });
+  start.addEventListener("click",open);
+  ["pointerenter","touchstart","focus"].forEach(function(e){ start.addEventListener(e,function(){ pre(cur,true); },{passive:true}); });
+  $("vtFull").addEventListener("click",full);
+  $("vtClose").addEventListener("click",shut);
+  function syncFull(){ var on=!!(document.fullscreenElement||document.webkitFullscreenElement); $("vtFull").querySelector("span").textContent=on?"Exit full screen":"Full screen"; }
+  document.addEventListener("fullscreenchange",syncFull); document.addEventListener("webkitfullscreenchange",syncFull);
+  /* Film pop-up: the Drive player is only created when someone asks for it. */
+  var modal=$("vtModal"), box=modal.querySelector(".vtour-modal-box");
+  function filmOpen(){ var f=document.createElement("iframe"); f.src=FILM; f.allow="autoplay; fullscreen"; f.setAttribute("allowfullscreen",""); f.title="Jankal film"; box.appendChild(f); modal.classList.add("open"); document.body.style.overflow="hidden"; }
+  function filmClose(){ var f=box.querySelector("iframe"); if(f) f.remove(); modal.classList.remove("open"); document.body.style.overflow=""; }
+  $("vtFilmBtn").addEventListener("click",filmOpen);
+  $("vtModalX").addEventListener("click",filmClose);
+  modal.addEventListener("click",function(e){ if(e.target===modal) filmClose(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&modal.classList.contains("open")) filmClose(); });
+  /* Links like steller.html#type-c open the section on that flat type */
+  var m=location.hash.match(/^#type-(a1|b1|c|d|e)$/);
+  if(m){ cur=m[1]; setTimeout(function(){ document.getElementById("virtual-tour").scrollIntoView({behavior:"smooth"}); },400); }
+  render(true);
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ pre(cur,false); io.disconnect(); } },{rootMargin:"600px 0px"});
+    io.observe(stage);
+  }
+})();
+</script>
 </body>
 </html>

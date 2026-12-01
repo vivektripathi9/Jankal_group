@@ -186,12 +186,12 @@ main .text-sm{
   max-width:28rem;
   text-align:center;
 }
-#columbia-bellaza .project-feature-head,
+#stellar-heights .project-feature-head,
 #orchids .project-feature-head{
   width:min(72rem, calc(100% - 2.5rem));
   max-width:none;
 }
-#columbia-bellaza .project-feature-desc,
+#stellar-heights .project-feature-desc,
 #orchids .project-feature-desc{
   max-width:none;
   width:100%;
@@ -202,7 +202,7 @@ main .text-sm{
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
 }
-#columbia-bellaza .project-feature-desc::-webkit-scrollbar,
+#stellar-heights .project-feature-desc::-webkit-scrollbar,
 #orchids .project-feature-desc::-webkit-scrollbar{display:none}
 
 /* Side empty space like reference  -  gallery sits inset, not edge-to-edge */
@@ -1436,6 +1436,189 @@ footer.w-full > div{
 .jk-footer-legal p{margin:0;white-space:nowrap}
 </style>
 
+<style id="projects-portfolio-style">
+/* ---------- Legacy numbers strip ---------- */
+.jk-legacy{
+  padding:clamp(3rem,6vw,5rem) 0 clamp(1rem,3vw,2rem);
+  text-align:center;
+}
+.jk-legacy-quote{
+  margin:0 auto clamp(2rem,4vw,3rem);
+  width:min(46rem, calc(100% - 3rem));
+  font-family:var(--projects-display),"Cormorant Garamond",Georgia,serif;
+  font-weight:300;
+  font-style:italic;
+  font-size:clamp(1.5rem,3vw,2.3rem);
+  line-height:1.25;
+  color:#fff;
+}
+.jk-legacy-quote span{color:#D4A574}
+.jk-legacy-quote small{
+  display:block;margin-top:.8rem;
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-style:normal;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+}
+.jk-legacy-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  width:min(72rem, calc(100% - 3rem));
+  margin:0 auto;
+  border-top:1px solid rgba(212,165,116,.3);
+  border-bottom:1px solid rgba(212,165,116,.3);
+}
+.jk-legacy-item{padding:1.6rem .75rem}
+.jk-legacy-item + .jk-legacy-item{border-left:1px solid rgba(212,165,116,.18)}
+.jk-legacy-num{
+  display:block;
+  font-family:var(--projects-display),"Cormorant Garamond",Georgia,serif;
+  font-weight:300;
+  font-size:clamp(2.2rem,4vw,3.2rem);
+  line-height:1;
+  color:#D4A574;
+}
+.jk-legacy-label{
+  display:block;margin-top:.55rem;
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;
+  color:rgba(255,255,255,.62);
+}
+@media (max-width:860px){
+  .jk-legacy-grid{grid-template-columns:repeat(2,1fr)}
+  .jk-legacy-item + .jk-legacy-item{border-left:0}
+  .jk-legacy-item{border-bottom:1px solid rgba(212,165,116,.18)}
+  .jk-legacy-item:nth-child(even){border-left:1px solid rgba(212,165,116,.18)}
+  .jk-legacy-item:last-child{grid-column:1 / -1;border-bottom:0}
+}
+
+/* ---------- Portfolio ---------- */
+.jk-portfolio{padding:clamp(3rem,6vw,5rem) 0 clamp(4rem,8vw,6rem)}
+.jk-portfolio-head,.jk-land-head{
+  display:grid;gap:.9rem;justify-items:center;text-align:center;
+  width:min(42rem, calc(100% - 3rem));
+  margin:0 auto clamp(2.25rem,5vw,3.5rem);
+}
+.jk-eyebrow{
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#D4A574;
+}
+.jk-section-title{
+  margin:0;
+  font-family:var(--projects-display),"Cormorant Garamond",Georgia,serif!important;
+  font-weight:300!important;
+  font-size:clamp(2.4rem,5vw,3.6rem)!important;
+  line-height:1.05!important;letter-spacing:-0.02em!important;color:#fff!important;
+}
+.jk-section-copy{
+  margin:0;
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-weight:300;font-size:clamp(.95rem,1.3vw,1.08rem);line-height:1.65;
+  color:rgba(255,255,255,.7);
+}
+.jk-portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:clamp(1rem,2vw,1.5rem);
+  width:min(72rem, calc(100% - 3rem));
+  margin:0 auto;
+}
+.jk-card{
+  grid-column:span 2;
+  position:relative;
+  display:flex;flex-direction:column;
+  border-radius:1.25rem;overflow:hidden;
+  background:#142231;
+  border:1px solid rgba(255,255,255,.07);
+  color:#fff;text-decoration:none;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.jk-card:hover{transform:translateY(-4px);border-color:rgba(212,165,116,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.jk-card--lg{grid-column:span 3}
+.jk-card-media{position:relative;aspect-ratio:4 / 3;overflow:hidden;background:#0f1b27}
+.jk-card--lg .jk-card-media{aspect-ratio:16 / 11}
+.jk-card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.jk-card:hover .jk-card-media img{transform:scale(1.05)}
+.jk-card-tag{
+  position:absolute;top:.9rem;left:.9rem;
+  padding:.35rem .7rem;border-radius:999px;
+  background:rgba(11,21,40,.72);backdrop-filter:blur(6px);
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#D4A574;
+}
+.jk-card-body{padding:1.15rem 1.3rem 1.35rem;display:grid;gap:.45rem}
+.jk-card-brand{
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);
+}
+.jk-card-title{
+  margin:0;
+  font-family:var(--projects-display),"Cormorant Garamond",Georgia,serif!important;
+  font-weight:400!important;font-size:clamp(1.6rem,2.4vw,2rem)!important;line-height:1.05!important;color:#fff!important;
+}
+.jk-card-loc{
+  display:flex;align-items:center;gap:.4rem;
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.82rem;color:rgba(255,255,255,.66);
+}
+.jk-card-loc svg{width:.85rem;height:.85rem;flex:none;fill:#D4A574}
+.jk-card-specs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem;padding:0;list-style:none}
+.jk-card-specs li{
+  padding:.3rem .6rem;border-radius:.5rem;
+  border:1px solid rgba(212,165,116,.35);
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.7rem;letter-spacing:.06em;color:#E8D3B5;
+}
+.jk-card-link{
+  margin-top:.4rem;
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#D4A574;
+}
+@media (max-width:960px){
+  .jk-portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .jk-card,.jk-card--lg{grid-column:span 1}
+}
+@media (max-width:600px){
+  .jk-portfolio-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Layout land bank ---------- */
+.jk-land{padding:clamp(3rem,6vw,5rem) 0 clamp(4.5rem,9vw,7rem)}
+.jk-land-wrap{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;
+  width:min(72rem, calc(100% - 3rem));margin:0 auto;
+}
+.jk-land-media{position:relative;border-radius:1.25rem;overflow:hidden;aspect-ratio:16 / 10}
+.jk-land-media img{width:100%;height:100%;object-fit:cover;display:block}
+.jk-land-total{
+  position:absolute;left:1rem;bottom:1rem;
+  padding:.85rem 1.1rem;border-radius:1rem;
+  background:rgba(11,21,40,.8);backdrop-filter:blur(6px);
+  border:1px solid rgba(212,165,116,.4);
+}
+.jk-land-total strong{
+  display:block;font-family:var(--projects-display),"Cormorant Garamond",Georgia,serif;
+  font-weight:300;font-size:2.2rem;line-height:1;color:#D4A574;
+}
+.jk-land-total span{
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);
+}
+.jk-land-list{list-style:none;margin:0;padding:0;display:grid;gap:1.15rem}
+.jk-land-row{display:grid;gap:.45rem}
+.jk-land-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.jk-land-name{
+  font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;font-size:.95rem;color:#fff;
+}
+.jk-land-name small{display:block;font-size:.72rem;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-top:.15rem}
+.jk-land-acres{
+  font-family:var(--projects-display),"Cormorant Garamond",Georgia,serif;
+  font-size:1.5rem;color:#D4A574;white-space:nowrap;
+}
+.jk-land-acres small{font-family:var(--projects-sans),"Outfit",system-ui,sans-serif;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-left:.2rem}
+.jk-land-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.jk-land-bar i{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,#AF8344,#D4A574)}
+@media (max-width:860px){.jk-land-wrap{grid-template-columns:1fr}}
+</style>
 <link rel="stylesheet" href="/assets/typography.css" id="jankal-type-sheet"/></head><body class="instrument_sans_1ebed184-module__bblteq__variable instrument_serif_72bbfbb4-module__cRt5FG__variable poppins_85bd1f39-module___lhE-a__variable antialiased"><div hidden=""><!--$--><!--/$--></div><main class="relative min-h-screen w-full bg-[#1a2a3a]"><nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6 sm:p-8"><a class="relative block h-20 w-20 sm:h-24 sm:w-24" href="/"><img alt="Jankal Group Logo" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/logo.png"/></a><button class="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white" aria-label="Open menu"><div class="flex flex-col space-y-1.5"><span class="block h-0.5 w-5 bg-black"></span><span class="block h-0.5 w-5 bg-black"></span></div></button></nav><section class="projects-hero" aria-labelledby="projects-hero-title">
   <div class="projects-hero-media">
     <picture>
@@ -1448,39 +1631,159 @@ footer.w-full > div{
     <h1 id="projects-hero-title" class="type-h1 projects-hero-title">Our Projects</h1>
     <p class="projects-hero-copy">Take a look at Jankal&#x27;s signature projects, crafted to elevate everyday living with spaces that blend quality, style, and timeless appeal.</p>
   </div>
-</section><section class="project-feature animate-fade-up" id="columbia-bellaza" aria-labelledby="columbia-title">
+</section><section class="jk-legacy animate-fade-up" aria-label="Jankal Group in numbers">
+  <p class="jk-legacy-quote">God is in the <span>detail</span><small>Building for Eternity &middot; Three decades of Jankal Group</small></p>
+  <div class="jk-legacy-grid">
+    <div class="jk-legacy-item"><span class="jk-legacy-num">30</span><span class="jk-legacy-label">Years of legacy</span></div>
+    <div class="jk-legacy-item"><span class="jk-legacy-num">1,100+</span><span class="jk-legacy-label">Homes handed over</span></div>
+    <div class="jk-legacy-item"><span class="jk-legacy-num">3M</span><span class="jk-legacy-label">Sq ft of plotted projects</span></div>
+    <div class="jk-legacy-item"><span class="jk-legacy-num">11</span><span class="jk-legacy-label">Real estate projects in progress</span></div>
+    <div class="jk-legacy-item"><span class="jk-legacy-num">5</span><span class="jk-legacy-label">Government infrastructure projects</span></div>
+  </div>
+</section><section class="project-feature animate-fade-up" id="stellar-heights" aria-labelledby="stellar-title">
   <div class="project-feature-inner">
     <header class="project-feature-head">
       <div class="project-feature-meta">
         <span class="project-feature-index">01</span>
-        <span class="project-feature-loc">JP Nagar Phase 8 · Residential</span>
+        <span class="project-feature-loc">Sarjapur, S Medahalli · 3 BHK</span>
       </div>
-      <h2 id="columbia-title" class="type-h2 project-feature-title">Columbia Bellaza</h2>
-      <p class="project-feature-desc">Marvelous Residential development in JP Nagar Phase 8</p>
+      <h2 id="stellar-title" class="type-h2 project-feature-title">Stellar Heights</h2>
+      <p class="project-feature-desc">150 premium 3 BHK homes across G+10 floors in Sarjapur, Bengaluru.</p>
     </header>
-    <div class="project-marquee" aria-label="Columbia Bellaza gallery">
+    <div class="project-marquee" aria-label="Stellar Heights gallery">
       <div class="project-marquee-track">
-        <div class="project-shot"><img src="/projects/1.webp" alt="Living spaces" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Living spaces</strong><span>Warm interiors for everyday living</span></div></div><div class="project-shot"><img src="/projects/2.webp" alt="Gourmet kitchen" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Gourmet kitchen</strong><span>Crafted for modern family life</span></div></div><div class="project-shot"><img src="/projects/3.webp" alt="Exterior view" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Exterior view</strong><span>Thoughtful residential architecture</span></div></div><div class="project-shot"><img src="/projects/5.webp" alt="Grand entrance" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Grand entrance</strong><span>Welcoming arrival experience</span></div></div><div class="project-shot"><img src="/projects/6.webp" alt="Dining room" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Dining room</strong><span>Spaces made for gathering</span></div></div><div class="project-shot"><img src="/projects/4.jpeg" alt="Secure parking" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Secure parking</strong><span>Convenient everyday access</span></div></div><div class="project-shot"><img src="/projects/7.jpeg" alt="Columbia Bellaza" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Columbia Bellaza</strong><span>JP Nagar Phase 8, Bengaluru</span></div></div>
-        <div class="project-shot"><img src="/projects/1.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Living spaces</strong><span>Warm interiors for everyday living</span></div></div><div class="project-shot"><img src="/projects/2.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Gourmet kitchen</strong><span>Crafted for modern family life</span></div></div><div class="project-shot"><img src="/projects/3.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Exterior view</strong><span>Thoughtful residential architecture</span></div></div><div class="project-shot"><img src="/projects/5.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Grand entrance</strong><span>Welcoming arrival experience</span></div></div><div class="project-shot"><img src="/projects/6.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Dining room</strong><span>Spaces made for gathering</span></div></div><div class="project-shot"><img src="/projects/4.jpeg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Secure parking</strong><span>Convenient everyday access</span></div></div><div class="project-shot"><img src="/projects/7.jpeg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Columbia Bellaza</strong><span>JP Nagar Phase 8, Bengaluru</span></div></div>
+        <div class="project-shot"><img src="/projects/portfolio/stellar-heights-1.webp" alt="Stellar Heights" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Stellar Heights</strong><span>Sarjapur, S Medahalli</span></div></div><div class="project-shot"><img src="/assets/entrance-lobby.jpg" alt="Entrance lobby" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Entrance lobby</strong><span>A grand everyday arrival</span></div></div><div class="project-shot"><img src="/projects/portfolio/stellar-heights-2.webp" alt="Street view" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Street view</strong><span>G+10 floors of 3 BHK homes</span></div></div><div class="project-shot"><img src="/assets/bali-clubhouse.jpg" alt="Bali clubhouse" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Bali clubhouse</strong><span>Resort-style community living</span></div></div><div class="project-shot"><img src="/assets/pool.jpg" alt="Swimming pool" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Swimming pool</strong><span>Unwind close to home</span></div></div><div class="project-shot"><img src="/assets/gym.jpg" alt="Fitness studio" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Fitness studio</strong><span>Fully equipped for every routine</span></div></div><div class="project-shot"><img src="/assets/amphitheatre.jpg" alt="Amphitheatre" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Amphitheatre</strong><span>Space for community moments</span></div></div>
+        <div class="project-shot"><img src="/projects/portfolio/stellar-heights-1.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Stellar Heights</strong><span>Sarjapur, S Medahalli</span></div></div><div class="project-shot"><img src="/assets/entrance-lobby.jpg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Entrance lobby</strong><span>A grand everyday arrival</span></div></div><div class="project-shot"><img src="/projects/portfolio/stellar-heights-2.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Street view</strong><span>G+10 floors of 3 BHK homes</span></div></div><div class="project-shot"><img src="/assets/bali-clubhouse.jpg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Bali clubhouse</strong><span>Resort-style community living</span></div></div><div class="project-shot"><img src="/assets/pool.jpg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Swimming pool</strong><span>Unwind close to home</span></div></div><div class="project-shot"><img src="/assets/gym.jpg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Fitness studio</strong><span>Fully equipped for every routine</span></div></div><div class="project-shot"><img src="/assets/amphitheatre.jpg" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Amphitheatre</strong><span>Space for community moments</span></div></div>
       </div>
     </div>
+    <div style="text-align:center"><a class="projects-contact-btn" href="/steller.html">Explore Stellar Heights</a></div>
   </div>
 </section><section class="project-feature animate-fade-up" id="orchids" aria-labelledby="orchids-title">
   <div class="project-feature-inner">
     <header class="project-feature-head">
       <div class="project-feature-meta">
         <span class="project-feature-index">02</span>
-        <span class="project-feature-loc">Yeshwantpur · 2 &amp; 3 BHK</span>
+        <span class="project-feature-loc">Nandhini Layout · G+3 Floors</span>
       </div>
       <h2 id="orchids-title" class="type-h2 project-feature-title">Orchids</h2>
-      <p class="project-feature-desc">2,3 BHK Located in Yeshwantpur, Bangalore, Orchids is a premium housing project launched by Jankal Infinity Projects.</p>
+      <p class="project-feature-desc">Boutique G+3 residences in Nandhini Layout, Bengaluru, designed by Jankal Architects.</p>
     </header>
     <div class="project-marquee" aria-label="Orchids gallery">
       <div class="project-marquee-track project-marquee-track--alt">
-        <div class="project-shot"><img src="/projects/11.webp" alt="Building exterior" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Building exterior</strong><span>Premium residences in Yeshwantpur</span></div></div><div class="project-shot"><img src="/projects/22.webp" alt="Orchids entrance" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Orchids entrance</strong><span>A welcoming first impression</span></div></div><div class="project-shot"><img src="/projects/33.webp" alt="Project view" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Project view</strong><span>Designed for elevated living</span></div></div><div class="project-shot"><img src="/projects/44.webp" alt="Facade detail" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Facade detail</strong><span>Quality craftsmanship throughout</span></div></div>
-        <div class="project-shot"><img src="/projects/11.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Building exterior</strong><span>Premium residences in Yeshwantpur</span></div></div><div class="project-shot"><img src="/projects/22.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Orchids entrance</strong><span>A welcoming first impression</span></div></div><div class="project-shot"><img src="/projects/33.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Project view</strong><span>Designed for elevated living</span></div></div><div class="project-shot"><img src="/projects/44.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Facade detail</strong><span>Quality craftsmanship throughout</span></div></div>
+        <div class="project-shot"><img src="/projects/portfolio/orchids-1.webp" alt="Jankal Orchids" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Jankal Orchids</strong><span>Nandhini Layout, Bengaluru</span></div></div><div class="project-shot"><img src="/projects/22.webp" alt="Street view" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Street view</strong><span>A calm residential setting</span></div></div><div class="project-shot"><img src="/projects/portfolio/orchids-2.webp" alt="Orchids entrance" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Orchids entrance</strong><span>A welcoming first impression</span></div></div><div class="project-shot"><img src="/projects/33.webp" alt="Front elevation" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Front elevation</strong><span>G+3 floors of thoughtful design</span></div></div><div class="project-shot"><img src="/projects/11.webp" alt="Evening view" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Evening view</strong><span>Quality craftsmanship throughout</span></div></div>
+        <div class="project-shot"><img src="/projects/portfolio/orchids-1.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Jankal Orchids</strong><span>Nandhini Layout, Bengaluru</span></div></div><div class="project-shot"><img src="/projects/22.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Street view</strong><span>A calm residential setting</span></div></div><div class="project-shot"><img src="/projects/portfolio/orchids-2.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Orchids entrance</strong><span>A welcoming first impression</span></div></div><div class="project-shot"><img src="/projects/33.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Front elevation</strong><span>G+3 floors of thoughtful design</span></div></div><div class="project-shot"><img src="/projects/11.webp" alt="" loading="lazy" decoding="async" /><div class="project-shot-copy"><strong>Evening view</strong><span>Quality craftsmanship throughout</span></div></div>
       </div>
     </div>
+  </div>
+</section><section class="jk-portfolio animate-fade-up" id="portfolio" aria-labelledby="portfolio-title">
+  <header class="jk-portfolio-head">
+    <span class="jk-eyebrow">More from the Jankal Portfolio</span>
+    <h2 id="portfolio-title" class="jk-section-title">Homes &amp; landmarks across Bengaluru</h2>
+    <p class="jk-section-copy">From high-rise residences to a boutique hotel, every Jankal project is built on one promise: quality and thoughtful design that lasts.</p>
+  </header>
+  <div class="jk-portfolio-grid">
+      <article class="jk-card jk-card--lg">
+        <div class="jk-card-media"><img src="/projects/portfolio/vistara.webp" alt="Jankal Vistara, Seshadripuram, Subedar Chatram Road" loading="lazy" decoding="async" /><span class="jk-card-tag">Hospitality</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Vistara</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Seshadripuram, Subedar Chatram Road</p>
+          <ul class="jk-card-specs"><li>3-star hotel</li><li>70 rooms</li><li>G+6 floors</li></ul>
+        </div>
+      </article>
+      <article class="jk-card jk-card--lg">
+        <div class="jk-card-media"><img src="/projects/portfolio/pristine-1.webp" alt="Jankal Pristine, JP Nagar, Kothnur Lake View" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Pristine</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>JP Nagar, Kothnur Lake View</p>
+          <ul class="jk-card-specs"><li>124 units</li><li>G+11 floors</li></ul>
+        </div>
+      </article>
+      <article class="jk-card">
+        <div class="jk-card-media"><img src="/projects/portfolio/flora.webp" alt="Jankal Flora, Mico Layout" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Flora</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mico Layout</p>
+          
+        </div>
+      </article>
+      <article class="jk-card">
+        <div class="jk-card-media"><img src="/projects/portfolio/serenity-garden.webp" alt="Jankal Serenity Garden, Channasandra" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Serenity Garden</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Channasandra</p>
+          
+        </div>
+      </article>
+      <article class="jk-card">
+        <div class="jk-card-media"><img src="/projects/portfolio/white-house.webp" alt="Jankal White House, Whitefield" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">White House</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Whitefield</p>
+          
+        </div>
+      </article>
+      <article class="jk-card">
+        <div class="jk-card-media"><img src="/projects/portfolio/blossoms.webp" alt="Jankal Blossoms, Mico Layout, Begur" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Blossoms</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mico Layout, Begur</p>
+          
+        </div>
+      </article>
+      <article class="jk-card">
+        <div class="jk-card-media"><img src="/projects/portfolio/elite.webp" alt="Jankal Elite, Electronic City" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Elite</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Electronic City</p>
+          
+        </div>
+      </article>
+      <article class="jk-card">
+        <div class="jk-card-media"><img src="/projects/portfolio/blue-bell.webp" alt="Jankal Blue Bell, Hosa Road" loading="lazy" decoding="async" /><span class="jk-card-tag">Residential</span></div>
+        <div class="jk-card-body">
+          <span class="jk-card-brand">Jankal</span>
+          <h3 class="jk-card-title">Blue Bell</h3>
+          <p class="jk-card-loc" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Hosa Road</p>
+          
+        </div>
+      </article>
+  </div>
+</section><section class="jk-land animate-fade-up" id="layout-projects" aria-labelledby="land-title">
+  <header class="jk-land-head">
+    <span class="jk-eyebrow">Ongoing Layout Projects</span>
+    <h2 id="land-title" class="jk-section-title">Plotted developments in Karnataka</h2>
+    <p class="jk-section-copy">Four planned layouts now in progress across the Hassan and Tumkur districts.</p>
+  </header>
+  <div class="jk-land-wrap">
+    <div class="jk-land-media">
+      <img src="/projects/portfolio/layout-plots.webp" alt="Aerial view of a Jankal plotted layout with roads and green plots" loading="lazy" decoding="async" />
+      <div class="jk-land-total"><strong>49.35</strong><span>Acres in progress</span></div>
+    </div>
+    <ul class="jk-land-list">
+        <li class="jk-land-row">
+          <div class="jk-land-top"><span class="jk-land-name">Belur Road<small>Hassan District</small></span><span class="jk-land-acres">20<small>acres</small></span></div>
+          <div class="jk-land-bar"><i style="--w:100%"></i></div>
+        </li>
+        <li class="jk-land-row">
+          <div class="jk-land-top"><span class="jk-land-name">Ogigunte Village<small>Sira Taluk, Tumkur District</small></span><span class="jk-land-acres">13<small>acres</small></span></div>
+          <div class="jk-land-bar"><i style="--w:65%"></i></div>
+        </li>
+        <li class="jk-land-row">
+          <div class="jk-land-top"><span class="jk-land-name">Sankenahalli<small>Hassan District</small></span><span class="jk-land-acres">10.35<small>acres</small></span></div>
+          <div class="jk-land-bar"><i style="--w:51.75%"></i></div>
+        </li>
+        <li class="jk-land-row">
+          <div class="jk-land-top"><span class="jk-land-name">Baddihalli Village<small>Tumkur District</small></span><span class="jk-land-acres">6<small>acres</small></span></div>
+          <div class="jk-land-bar"><i style="--w:30%"></i></div>
+        </li>
+    </ul>
   </div>
 </section>
 <footer class="jk-footer" id="site-footer-contact">
@@ -1559,7 +1862,7 @@ footer.w-full > div{
   if (window.__jankalSiteNavBooted) return;
   window.__jankalSiteNavBooted = true;
 
-  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
+  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a><a href="/steller.html#virtual-tour">3 BHK Virtual Tours</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
 
   function markActive(menu){
     var path = location.pathname.replace(/\/$/, "") || "/";
@@ -1603,10 +1906,10 @@ footer.w-full > div{
       menu.id = "siteMenu";
       document.body.appendChild(menu);
     }
-    if (menu.dataset.menuV !== "pages-v7" || !menu.querySelector(".site-menu-panel")) {
+    if (menu.dataset.menuV !== "pages-v8" || !menu.querySelector(".site-menu-panel")) {
       menu.className = "site-menu";
       menu.innerHTML = MENU_INNER;
-      menu.dataset.menuV = "pages-v7";
+      menu.dataset.menuV = "pages-v8";
       menu.dataset.bound = "";
     }
     menu.hidden = false;
@@ -1727,24 +2030,39 @@ footer.w-full > div{
 (function(){
   if (window.__jkFooterForm) return;
   window.__jkFooterForm = true;
+  var JK_ENDPOINT = "https://emailjsfuntions-428145106157.asia-south1.run.app/jankal-enquiry";
   document.querySelectorAll("[data-jk-footer-form]").forEach(function(form){
     var note = form.querySelector(".jk-footer-note");
+    var btn = form.querySelector(".jk-footer-submit");
+    function say(text, cls){ if (note) { note.textContent = text; note.className = "jk-footer-note " + cls; } }
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      var name = (form.name && form.name.value || "").trim();
-      var phone = (form.phone && form.phone.value || "").trim();
+      var F = form.elements;
+      var name = (F.name && F.name.value || "").trim();
+      var phone = (F.phone && F.phone.value || "").trim();
       if (!name || !phone) {
-        if (note) {
-          note.textContent = "Please add your name and a phone number so we can call you back.";
-          note.className = "jk-footer-note is-error";
-        }
+        say("Please add your name and a phone number so we can call you back.", "is-error");
         return;
       }
-      if (note) {
-        note.textContent = "Thank you, " + name.split(" ")[0] + ". We'll call " + phone + " within one working day.";
-        note.className = "jk-footer-note is-success";
-      }
-      form.reset();
+      var payload = {
+        form_type: "footer",
+        name: name,
+        phone: phone,
+        email: (F.email && F.email.value || "").trim(),
+        message: (F.message && F.message.value || "").trim(),
+        page: location.href
+      };
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      fetch(JK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); })
+        .then(function(){
+          say("Thank you, " + name.split(" ")[0] + ". We'll call " + phone + " within one working day.", "is-success");
+          form.reset();
+        })
+        .catch(function(){
+          say("Sorry, your details weren't sent. Please try again, or call us on +91 97407 02358.", "is-error");
+        })
+        .then(function(){ if (btn) { btn.disabled = false; btn.textContent = "Submit"; } });
     });
   });
 })();
