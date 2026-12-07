@@ -1798,6 +1798,10 @@ html.menu-lock body{padding-right:var(--menu-lock,0px)}
 .site-menu-links .site-menu-sub a:focus-visible{color:#D4AF37}
 .site-menu-sub .site-menu-group{border-bottom:none}
 .site-menu-sub .site-menu-sub{padding-left:1.15rem}
+/* site-menu-sub-hover: sub links turn gold on hover */
+.site-menu.open .site-menu-links .site-menu-sub a:hover,.site-menu.open .site-menu-links .site-menu-sub a:focus-visible{color:#D4AF37!important}
+/* site-menu-sub-fixed: nested Ongoing list stays open so Completed project never shifts under the cursor */
+.site-menu-sub .site-menu-sub{grid-template-rows:1fr!important;opacity:1!important;padding-bottom:.2rem!important}
 .site-menu-foot{
   margin:1.75rem 0 0;
   padding-top:1.25rem;
@@ -2500,19 +2504,25 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
 .vtour-tool svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
 .vtour-help{text-align:center;margin:14px 0 0;font:400 .8rem/1.6 var(--sans);color:var(--muted,#5F6B7D)}
 .vtour-help b{color:var(--gold,#AF8344);font-weight:500}
-.vtour-film{display:flex;align-items:center;gap:16px;width:min(620px,100%);margin:28px auto 0;padding:12px;border-radius:16px;border:1px solid var(--stone,#DBDAD5);background:#fff;color:var(--navy,#12203D);cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .2s ease,box-shadow .2s ease}
-.vtour-film:hover{border-color:var(--gold,#AF8344);box-shadow:0 10px 30px rgba(18,32,61,.08)}
-.vtour-film-thumb{position:relative;flex:0 0 150px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--navy,#12203D)}
-.vtour-film-thumb img{width:100%!important;height:100%!important;max-width:none;object-fit:cover;display:block}
-.vtour-film-thumb i{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#AF8344)}
-.vtour-film-thumb svg{width:14px;height:14px;margin-left:2px;fill:#fff}
-.vtour-film strong{display:block;font:500 1.35rem/1.15 var(--serif);color:var(--navy,#12203D)}
-.vtour-film small{display:block;margin-top:4px;font:400 .82rem/1.5 var(--sans);color:var(--muted,#5F6B7D)}
-.vtour-modal{position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:rgba(5,10,20,.88);padding:16px}
-.vtour-modal.open{display:grid}
-.vtour-modal-box{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:12px;overflow:visible;background:#000}
-.vtour-modal-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
-.vtour-modal-x{position:absolute;top:-44px;right:0;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#12203D;cursor:pointer;font-size:20px;line-height:1}
+.vtour-story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:980px;margin:clamp(48px,6vw,72px) auto 0;padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--stone,#DBDAD5)}
+.vtour-story-media{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--navy,#12203D);box-shadow:0 20px 50px rgba(18,32,61,.16)}
+.vtour-story-media img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transition:transform .8s ease}
+.vtour-story-media:hover img{transform:scale(1.04)}
+.vtour-story-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,48,.05),rgba(12,23,48,.45));pointer-events:none}
+.vtour-story-play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;padding:0}
+.vtour-story-play i{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#AF8344);animation:vtourPulse 2.2s ease-out infinite;transition:transform .2s ease}
+.vtour-story-play:hover i{transform:scale(1.08)}
+.vtour-story-play svg{width:22px;height:22px;margin-left:3px;fill:#fff}
+.vtour-story-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
+.vtour-story-media.is-playing::after,.vtour-story-media.is-playing .vtour-story-play{display:none}
+.vtour-story-copy h3{margin:0;font:500 clamp(1.8rem,3vw,2.4rem)/1.1 var(--serif);color:var(--navy,#12203D)}
+.vtour-story-copy h3 em{display:block;font-style:italic;color:var(--gold,#AF8344)}
+.vtour-story-copy p{margin:14px 0 0;font:300 .98rem/1.7 var(--sans);color:var(--muted,#5F6B7D)}
+.vtour-story-stats{display:flex;gap:24px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--stone,#DBDAD5);list-style:none}
+.vtour-story-stats li{list-style:none}
+.vtour-story-stats strong{display:block;font:500 1.5rem/1 var(--serif);color:var(--gold,#AF8344)}
+.vtour-story-stats span{display:block;margin-top:6px;font:500 .66rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#5F6B7D)}
+@media (max-width:760px){.vtour-story{grid-template-columns:1fr;gap:22px}.vtour-story-copy{text-align:center}.vtour-story-stats{justify-content:center}}
 @media (max-width:600px){
   .vtour-tab{flex-basis:148px}
   .vtour-tab img{height:108px!important}
@@ -2521,12 +2531,25 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
   .vtour-stage{aspect-ratio:4/3;max-height:none;border-radius:16px}
   .vtour-play{width:56px;height:56px}
   .vtour-start strong{font-size:.92rem}
-  .vtour-film{gap:12px;padding:10px}
-  .vtour-film-thumb{flex-basis:112px}
-  .vtour-film strong{font-size:1.15rem}
 }
 </style>
 <link rel="preconnect" href="https://surbhi-infotech.s3.ap-south-1.amazonaws.com"/>
+<style id="svh-style">
+.hero--banner.hero--video{display:block!important;position:relative!important;height:100vh!important;height:100svh!important;min-height:30rem!important;aspect-ratio:auto!important;overflow:hidden;background:#0b1528!important;isolation:isolate}
+.hero--video .svh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.hero--video .svh-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 55% at 50% 50%,rgba(11,21,40,.1) 0%,rgba(11,21,40,.45) 75%,rgba(11,21,40,.7) 100%)}
+.hero--video .svh-center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:#fff}
+.hero--video .svh-pre{font-family:var(--sans);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft,#C9A26B);opacity:0;transform:translateY(10px);animation:svhIn 1s cubic-bezier(.22,1,.36,1) .3s forwards}
+.hero--video h1.svh-title{margin:.9rem 0 0!important;font-family:var(--serif)!important;font-weight:400!important;font-size:clamp(3rem,8vw,6.5rem)!important;line-height:1!important;letter-spacing:-.01em!important;color:#fff!important;opacity:0;transform:translateY(16px) scale(.97);animation:svhIn 1.4s cubic-bezier(.22,1,.36,1) .5s forwards}
+.hero--video .svh-title em{font-style:italic;color:var(--gold-soft,#C9A26B)}
+.hero--video .svh-rule{display:block;width:0;height:1px;margin:1.4rem auto 1.2rem;background:var(--gold,#AF8344);animation:svhRule 1.2s cubic-bezier(.22,1,.36,1) 1.1s forwards}
+.hero--video p.svh-sub{margin:0!important;max-width:36rem;font-family:var(--sans)!important;font-weight:300!important;font-size:clamp(.92rem,1.4vw,1.1rem)!important;line-height:1.6!important;letter-spacing:.04em!important;color:#E8D3B5!important;opacity:0;transform:translateY(10px);animation:svhIn 1.1s cubic-bezier(.22,1,.36,1) 1.3s forwards}
+.hero--video .hero__chip--right{display:inline-block!important;z-index:3}
+@keyframes svhIn{to{opacity:1;transform:none}}
+@keyframes svhRule{to{width:5rem}}
+@media (max-width:760px){.hero--video .hero__chip--right{left:16px!important;right:auto!important;bottom:22px!important;max-width:calc(100% - 100px);font-size:.56rem!important;letter-spacing:.04em!important;white-space:normal!important;line-height:1.4;padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.hero--video .svh-pre,.hero--video h1.svh-title,.hero--video p.svh-sub{animation:none;opacity:1;transform:none}.hero--video .svh-rule{animation:none;width:5rem}}
+</style>
 </head>
 <body>
 
@@ -2543,13 +2566,24 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
 <main id="top">
 
 <!-- HERO -->
-<section class="hero hero--banner" id="home">
-  <img src="/assets/stellar-hero-desktop.jpg" alt="" aria-hidden="true" class="hero__blur">
-  <picture class="hero__frame-img">
-    <source media="(max-width: 760px)" srcset="/assets/stellar-hero-mobile.jpg">
-    <img src="/assets/stellar-hero-desktop.jpg" alt="Stellar Heights. Modern residences with spacious layouts in Sarjapur." class="hero__img">
-  </picture>
-  <span class="hero__chip hero__chip--right">RERA PRM/KA/RERA/1251/308/PR/220126/008422</span>
+<section class="hero hero--banner hero--video" id="home" aria-label="Jankal Stellar Heights">
+  <video class="svh-video" id="svhVideo" muted playsinline autoplay loop preload="auto" poster="/assets/video/hero-seascape-poster.jpg" data-desktop="/assets/video/hero-seascape-1080.mp4" data-mobile="/assets/video/hero-seascape-mobile.mp4" data-poster-mobile="/assets/video/hero-seascape-poster-mobile.jpg" aria-hidden="true"></video>
+  <script>
+  (function(){
+    var v=document.getElementById("svhVideo"); if(!v) return;
+    var m=window.matchMedia("(max-width:760px)").matches;
+    if(m) v.poster=v.getAttribute("data-poster-mobile");
+    v.src=v.getAttribute(m?"data-mobile":"data-desktop");
+    var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){});
+  })();
+  </script>
+  <div class="svh-shade" aria-hidden="true"></div>
+  <div class="svh-center">
+    <span class="svh-pre">Jankal Group presents</span>
+    <h1 class="svh-title">Stellar <em>Heights</em></h1>
+    <span class="svh-rule" aria-hidden="true"></span>
+    <p class="svh-sub">Exclusively 3 BHK homes · Sarjapura – Attibele Road, Bengaluru</p>
+  </div>
 </section>
 
 <!-- PROJECT OVERVIEW -->
@@ -2852,11 +2886,11 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
     </div>
     <span class="vtour-label">Choose a flat type</span>
     <div class="vtour-tabs" role="tablist" aria-label="Flat types">
-        <button class="vtour-tab" type="button" role="tab" data-flat="a1" aria-selected="false"><img src="/virtual-tour/thumbs/type-a1.webp" alt="Type A1 floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type A1</b><span>1,830 sq ft</span></span></button>
         <button class="vtour-tab" type="button" role="tab" data-flat="b1" aria-selected="false"><img src="/virtual-tour/thumbs/type-b1.webp" alt="Type B1 floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type B1</b><span>1,690 sq ft</span></span></button>
+        <button class="vtour-tab" type="button" role="tab" data-flat="e" aria-selected="true"><img src="/virtual-tour/thumbs/type-e.webp" alt="Type E floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type E</b><span>1,815 sq ft</span></span></button>
+        <button class="vtour-tab" type="button" role="tab" data-flat="a1" aria-selected="false"><img src="/virtual-tour/thumbs/type-a1.webp" alt="Type A1 floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type A1</b><span>1,830 sq ft</span></span></button>
         <button class="vtour-tab" type="button" role="tab" data-flat="c" aria-selected="false"><img src="/virtual-tour/thumbs/type-c.webp" alt="Type C floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type C</b><span>1,905 sq ft</span></span></button>
         <button class="vtour-tab" type="button" role="tab" data-flat="d" aria-selected="false"><img src="/virtual-tour/thumbs/type-d.webp" alt="Type D floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type D</b><span>1,990 sq ft</span></span></button>
-        <button class="vtour-tab" type="button" role="tab" data-flat="e" aria-selected="true"><img src="/virtual-tour/thumbs/type-e.webp" alt="Type E floor plan" width="400" height="300" loading="lazy" decoding="async" /><span class="vtour-tab-txt"><b>Type E</b><span>1,815 sq ft</span></span></button>
     </div>
     <div class="vtour-stage" id="vtStage">
       <img class="vtour-poster" id="vtPoster" src="https://surbhi-infotech.s3.ap-south-1.amazonaws.com/Jankal_Stellar/jankal_stellar_3bhk_flat-15_type-e/assets/cover.jpg" alt="Stellar Heights Type E floor plan" width="1600" height="900" loading="lazy" decoding="async" />
@@ -2873,13 +2907,22 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
       </div>
     </div>
     <p class="vtour-help"><b>Drag</b> to look around · <b>Click the floor</b> to walk · <b>Room menu</b> (top right) jumps between rooms · Furniture shown is for illustration only.</p>
-    <button class="vtour-film" type="button" id="vtFilmBtn">
-      <span class="vtour-film-thumb"><img src="https://drive.google.com/thumbnail?id=1pXaaJEfxme3zleK05IBcaT8Y7DrKnP30&amp;sz=w480" alt="" loading="lazy" decoding="async" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></span>
-      <span><strong>Watch the Jankal film</strong><small>Get to know Jankal Group and our promise of Building for Eternity.</small></span>
-    </button>
+    <div class="vtour-story" aria-labelledby="vtour-story-title">
+      <div class="vtour-story-media" id="vtFilmBox">
+        <img src="https://drive.google.com/thumbnail?id=1pXaaJEfxme3zleK05IBcaT8Y7DrKnP30&amp;sz=w960" alt="Still from the Jankal Group film" loading="lazy" decoding="async" />
+        <button class="vtour-story-play" type="button" id="vtFilmBtn" aria-label="Play the Jankal Group film"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button>
+      </div>
+      <div class="vtour-story-copy">
+        <h3 id="vtour-story-title">The Jankal Story: <em>Building for Eternity</em></h3>
+        <p>For three decades, Jankal Group has built homes, landmarks and public infrastructure on one promise: build with care, and build to last. Stellar Heights carries that promise forward.</p>
+        <ul class="vtour-story-stats">
+          <li><strong>30</strong><span>Years of legacy</span></li>
+          <li><strong>1,100+</strong><span>Homes handed over</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
-<div class="vtour-modal" id="vtModal" role="dialog" aria-modal="true" aria-label="Jankal film"><div class="vtour-modal-box"><button class="vtour-modal-x" type="button" id="vtModalX" aria-label="Close film">&times;</button></div></div>
 
 <!-- AMENITIES -->
 <section class="amenities amenities--lead" id="amenities">
@@ -3507,7 +3550,7 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
   if (window.__jankalSiteNavBooted) return;
   window.__jankalSiteNavBooted = true;
 
-  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a><a href="/steller.html#virtual-tour">3 BHK Virtual Tours</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
+  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
 
   function markActive(menu){
     var path = location.pathname.replace(/\/$/, "") || "/";
@@ -3756,13 +3799,10 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
   function syncFull(){ var on=!!(document.fullscreenElement||document.webkitFullscreenElement); $("vtFull").querySelector("span").textContent=on?"Exit full screen":"Full screen"; }
   document.addEventListener("fullscreenchange",syncFull); document.addEventListener("webkitfullscreenchange",syncFull);
   /* Film pop-up: the Drive player is only created when someone asks for it. */
-  var modal=$("vtModal"), box=modal.querySelector(".vtour-modal-box");
-  function filmOpen(){ var f=document.createElement("iframe"); f.src=FILM; f.allow="autoplay; fullscreen"; f.setAttribute("allowfullscreen",""); f.title="Jankal film"; box.appendChild(f); modal.classList.add("open"); document.body.style.overflow="hidden"; }
-  function filmClose(){ var f=box.querySelector("iframe"); if(f) f.remove(); modal.classList.remove("open"); document.body.style.overflow=""; }
-  $("vtFilmBtn").addEventListener("click",filmOpen);
-  $("vtModalX").addEventListener("click",filmClose);
-  modal.addEventListener("click",function(e){ if(e.target===modal) filmClose(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&modal.classList.contains("open")) filmClose(); });
+  /* Film: plays right inside the box; the Drive player is only created when someone presses play. */
+  var filmBox=$("vtFilmBox");
+  function filmPlay(){ if(filmBox.querySelector("iframe")) return; var f=document.createElement("iframe"); f.src=FILM; f.allow="autoplay; fullscreen"; f.setAttribute("allowfullscreen",""); f.title="Jankal Group film"; filmBox.appendChild(f); filmBox.classList.add("is-playing"); if(window.matchMedia("(max-width:760px)").matches) filmBox.scrollIntoView({behavior:"smooth",block:"center"}); }
+  $("vtFilmBtn").addEventListener("click",filmPlay);
   /* Links like steller.html#type-c open the section on that flat type */
   var m=location.hash.match(/^#type-(a1|b1|c|d|e)$/);
   if(m){ cur=m[1]; setTimeout(function(){ document.getElementById("virtual-tour").scrollIntoView({behavior:"smooth"}); },400); }
@@ -3772,6 +3812,10 @@ html.jankal-type.jankal-type.jankal-type.jankal-type.jankal-type main#top .ovx__
     io.observe(stage);
   }
 })();
+</script>
+<script id="svh-script">
+(function(){var v=document.getElementById("svhVideo");if(!v||!("IntersectionObserver" in window))return;
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){});}else v.pause();});}).observe(v);})();
 </script>
 </body>
 </html>

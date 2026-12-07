@@ -579,6 +579,10 @@ html.menu-lock body{padding-right:var(--menu-lock,0px)}
 .site-menu-links .site-menu-sub a:focus-visible{color:#D4AF37}
 .site-menu-sub .site-menu-group{border-bottom:none}
 .site-menu-sub .site-menu-sub{padding-left:1.15rem}
+/* site-menu-sub-hover: sub links turn gold on hover */
+.site-menu.open .site-menu-links .site-menu-sub a:hover,.site-menu.open .site-menu-links .site-menu-sub a:focus-visible{color:#D4AF37!important}
+/* site-menu-sub-fixed: nested Ongoing list stays open so Completed project never shifts under the cursor */
+.site-menu-sub .site-menu-sub{grid-template-rows:1fr!important;opacity:1!important;padding-bottom:.2rem!important}
 .site-menu-foot{
   margin:1.75rem 0 0;
   padding-top:1.25rem;
@@ -1630,38 +1634,101 @@ footer.w-full > div{
 .jk-footer-legal p{margin:0;white-space:nowrap}
 </style>
 
-<link rel="stylesheet" href="/assets/typography.css" id="jankal-type-sheet"/></head><body class="instrument_sans_1ebed184-module__bblteq__variable instrument_serif_72bbfbb4-module__cRt5FG__variable poppins_85bd1f39-module___lhE-a__variable antialiased"><div hidden=""><!--$--><!--/$--></div><main class="relative min-h-screen w-full"><nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6 sm:p-8"><a class="relative block h-20 w-20 sm:h-24 sm:w-24" href="/"><img alt="Jankal Group Logo" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/logo.png"/></a><button class="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white" aria-label="Open menu"><div class="flex flex-col space-y-1.5"><span class="block h-0.5 w-5 bg-black"></span><span class="block h-0.5 w-5 bg-black"></span></div></button></nav><section class="home-hero" aria-label="Home banner">
-  <img class="home-hero__desktop" src="/assets/stellar-hero-desktop.jpg" alt="Stellar Heights. Modern residences with spacious layouts in Sarjapur." width="1024" height="576" decoding="async" fetchpriority="high" />
-  <div class="home-hero__shade" aria-hidden="true"></div>
-  <div class="home-hero__mobile">
-    <img src="/assets/stellar-hero-mobile.jpg" alt="Stellar Heights. Modern residences with spacious layouts in Sarjapur." width="819" height="1024" decoding="async" fetchpriority="high" />
+<link rel="stylesheet" href="/assets/typography.css" id="jankal-type-sheet"/><style id="home-stellar-six">
+.home-stellar .home-stellar-rail--six{row-gap:1.1rem}
+.home-stellar .home-stellar-rail--six li:nth-child(3n){border-right:0;padding-right:0!important}
+.home-stellar .home-stellar-rail--six li:nth-child(n+4){padding-top:1rem!important;border-top:1px solid rgba(22,27,34,.08)}
+.home-stellar .home-stellar-rail--six span{letter-spacing:.12em!important;line-height:1.35!important}
+@media (max-width:639px){
+  .home-stellar .home-stellar-rail--six strong{font-size:1rem!important}
+  .home-stellar .home-stellar-rail--six span{font-size:.6rem!important;letter-spacing:.08em!important}
+  }
+</style>
+<style id="vhero-style">
+.vhero{position:relative;width:100%;height:100vh;height:100svh;min-height:32rem;overflow:hidden;background:#0b1528;isolation:isolate}
+.vhero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.vhero__shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 48%,rgba(11,21,40,.15) 0%,rgba(11,21,40,.45) 70%,rgba(11,21,40,.75) 100%),
+             linear-gradient(180deg,rgba(11,21,40,.35) 0%,rgba(11,21,40,0) 30%,rgba(11,21,40,0) 70%,rgba(11,21,40,.55) 100%)}
+.vhero__center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.9rem,2vw,1.4rem);padding:1.5rem;text-align:center;will-change:transform,opacity}
+.vhero__brand{margin:0;line-height:0}
+.vhero__logo{display:block;width:clamp(9.5rem,19vw,15rem);height:auto;filter:drop-shadow(0 10px 40px rgba(0,0,0,.45));
+  opacity:0;transform:translateY(18px) scale(.86);animation:vheroLogo 1.6s cubic-bezier(.22,1,.36,1) .25s forwards}
+.vhero__brand{position:relative}
+.vhero__brand::after{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(212,165,116,.28) 0%,rgba(212,165,116,0) 62%);
+  opacity:0;z-index:-1;animation:vheroGlow 2.4s ease-out .6s forwards}
+.vhero__tag{margin:0!important;font-family:"Cormorant Garamond","Instrument Serif",Georgia,serif!important;font-style:italic;font-weight:400!important;
+  font-size:clamp(1.15rem,2.2vw,1.6rem)!important;letter-spacing:.06em!important;color:#E8D3B5!important;line-height:1.2!important;
+  opacity:0;transform:translateY(10px);animation:vheroTag 1.2s cubic-bezier(.22,1,.36,1) 1.25s forwards}
+.vhero__tag::before,.vhero__tag::after{content:"";display:inline-block;vertical-align:middle;width:2.2rem;height:1px;background:rgba(212,165,116,.7);margin:0 .9rem}
+.vhero__scroll{position:absolute;left:50%;bottom:clamp(1.25rem,4vh,2.25rem);z-index:2;width:1.6rem;height:2.6rem;margin-left:-.8rem;border:1.5px solid rgba(232,211,181,.7);border-radius:1rem;opacity:0;animation:vheroTag 1s ease 2s forwards}
+.vhero__scroll span{position:absolute;left:50%;top:.5rem;width:3px;height:.55rem;margin-left:-1.5px;border-radius:2px;background:#E8D3B5;animation:vheroDot 1.8s ease-in-out 2.4s infinite}
+@keyframes vheroLogo{to{opacity:1;transform:none}}
+@keyframes vheroGlow{0%{opacity:0;transform:scale(.6)}60%{opacity:1}100%{opacity:.7;transform:scale(1)}}
+@keyframes vheroTag{to{opacity:1;transform:none}}
+@keyframes vheroDot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(.8rem);opacity:0}100%{transform:translateY(0);opacity:0}}
+/* small corner logo stays hidden while the big centre logo is on screen, then fades in */
+.site-nav-logo{transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+html.vhero-top .site-nav-logo{opacity:0!important;transform:scale(.7);pointer-events:none}
+@media (max-width:520px){.vhero__tag::before,.vhero__tag::after{width:1.2rem;margin:0 .55rem}}
+@media (prefers-reduced-motion:reduce){
+  .vhero__logo,.vhero__tag,.vhero__scroll{animation:none;opacity:1;transform:none}
+  .vhero__brand::after{animation:none;opacity:.6}
+  .vhero__scroll span{animation:none}
+}
+</style>
+</head><body class="instrument_sans_1ebed184-module__bblteq__variable instrument_serif_72bbfbb4-module__cRt5FG__variable poppins_85bd1f39-module___lhE-a__variable antialiased"><div hidden=""><!--$--><!--/$--></div><main class="relative min-h-screen w-full"><nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6 sm:p-8"><a class="relative block h-20 w-20 sm:h-24 sm:w-24" href="/"><img alt="Jankal Group Logo" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/logo.png"/></a><button class="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white" aria-label="Open menu"><div class="flex flex-col space-y-1.5"><span class="block h-0.5 w-5 bg-black"></span><span class="block h-0.5 w-5 bg-black"></span></div></button></nav><section class="vhero" id="home-hero" aria-label="Jankal Group">
+  <video class="vhero__video" id="vheroVideo" muted playsinline autoplay loop preload="auto"
+         poster="/assets/video/hero-waves-poster.jpg"
+         data-desktop="/assets/video/hero-waves-1080.mp4"
+         data-mobile="/assets/video/hero-waves-mobile.mp4"
+         data-poster-mobile="/assets/video/hero-waves-poster-mobile.jpg"
+         aria-hidden="true"></video>
+  <script>
+  (function(){
+    var v=document.getElementById("vheroVideo"); if(!v) return;
+    var m=window.matchMedia("(max-width:760px)").matches;
+    if(m) v.poster=v.getAttribute("data-poster-mobile");
+    v.src=v.getAttribute(m?"data-mobile":"data-desktop");
+    var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){});
+  })();
+  </script>
+  <div class="vhero__shade" aria-hidden="true"></div>
+  <div class="vhero__center">
+    <h1 class="vhero__brand">
+      <img class="vhero__logo" src="/logo.png" alt="Jankal Group" width="320" height="320" fetchpriority="high" decoding="async" />
+    </h1>
+    <p class="vhero__tag">Building for Eternity</p>
   </div>
-</section><section class="home-stellar" aria-label="Featured project">
+  <a class="vhero__scroll" href="#home-main" aria-label="Scroll down"><span></span></a>
+</section><div id="home-main" aria-hidden="true"></div><section class="home-stellar" aria-label="Featured project: Jankal Stellar Heights">
   <div class="home-stellar-shell animate-fade-up">
     <div class="home-stellar-copy">
       <div>
         <p class="home-stellar-kicker">Ongoing project</p>
-        <h2 class="home-stellar-title">Stellar <span>Heights</span></h2>
-        <p class="home-stellar-text">A quiet 3 BHK address on Sarjapura - Attibele Road, composed for light, privacy, and open living.</p>
+        <h2 class="home-stellar-title">Jankal Stellar <span>Heights</span></h2>
+        <p class="home-stellar-text">Exclusively 3 BHK homes of 1655 - 1990 sq ft on Sarjapura - Attibele Road, Bengaluru, beside Indus International School. No common walls, Vastu-compliant layouts and 70% open space give every home privacy, light and calm.</p>
       </div>
       <div class="home-stellar-foot">
-        <ul class="home-stellar-rail">
-          <li><strong>3 BHK</strong><span>Homes</span></li>
-          <li><strong>70%</strong><span>Open</span></li>
-          <li><strong>2 Ac</strong><span>Campus</span></li>
+        <ul class="home-stellar-rail home-stellar-rail--six">
+          <li><strong>2 acres</strong><span>Total land area</span></li>
+          <li><strong>G + 10</strong><span>Floors</span></li>
+          <li><strong>70%</strong><span>Open space</span></li>
+          <li><strong>250 sq ft</strong><span>Spacious balcony</span></li>
+          <li><strong>100%</strong><span>Vastu compliant</span></li>
+          <li><strong>No</strong><span>Common walls</span></li>
         </ul>
         <div class="home-stellar-actions">
-          <a class="home-stellar-cta" href="/steller.html">Enter the project <span aria-hidden="true">→</span></a>
-          <p class="home-stellar-index">01 / Residences</p>
+          <a class="home-stellar-cta" href="/steller.html">Explore Stellar Heights <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
     <figure class="home-stellar-media">
-      <img src="/assets/stellar-building-eternity.jpg" alt="Stellar Heights residences" width="1080" height="1350" decoding="async" />
+      <img src="/assets/stellar-building-eternity.jpg" alt="Jankal Stellar Heights residences on Sarjapura - Attibele Road" width="1080" height="1350" decoding="async" />
       <span class="home-stellar-tag">Sarjapura - Attibele Rd</span>
     </figure>
   </div>
-</section><div class="home-sectors relative bg-[#F5F4F0]"><section class="sticky top-0 z-10 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#1a2a3a] lg:rounded-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">1</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Residential</h2></div></div><div class="mt-8 border-t border-[#3a4a5a] pt-6 lg:mt-12"><button class="flex w-full items-center justify-between text-left transition-all duration-300"><span class="text-base font-normal text-white sm:text-lg">Learn more</span><span class="text-2xl font-light text-white transition-transform duration-300 ">+</span></button><div class="overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0"><p class="text-base leading-relaxed text-[#a0b0c0] sm:text-lg lg:leading-relaxed">Our residential projects are meticulously designed to seamlessly integrate comfort, community, and creativity, forging vibrant neighbourhoods that instil a profound sense of belonging. Together, we are not simply constructing houses; we are fashioning a lifestyle that exalts the beauty of living well.</p></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">At Jankal Group, we firmly believe that home is more than just a place, it&#x27;s a sanctuary where life unfolds.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Residential project aerial view" loading="lazy" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/residential.avif"/></div></div></div></div></div></div></section><section class="sticky top-0 z-20 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#1a2a3a] lg:rounded-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">2</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Commercial</h2></div></div><div class="mt-8 border-t border-[#3a4a5a] pt-6 lg:mt-12"><button class="flex w-full items-center justify-between text-left transition-all duration-300"><span class="text-base font-normal text-white sm:text-lg">Learn more</span><span class="text-2xl font-light text-white transition-transform duration-300 ">+</span></button><div class="overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0"><p class="text-base leading-relaxed text-[#a0b0c0] sm:text-lg lg:leading-relaxed">Our commercial projects are designed to foster innovation, collaboration, and growth, creating environments that inspire productivity and connection. With a focus on sustainability and cutting-edge design, we aim to deliver exceptional spaces that  meet the needs of today.</p></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">We understand that commercial spaces are the backbone of thriving businesses and communities.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Commercial building" loading="lazy" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/commercial.avif"/></div></div></div></div></div></div></section><section class="sticky top-0 z-30 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#1a2a3a] lg:rounded-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">3</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Government Works</h2></div></div><div class="mt-8 border-t border-[#3a4a5a] pt-6 lg:mt-12"><button class="flex w-full items-center justify-between text-left transition-all duration-300"><span class="text-base font-normal text-white sm:text-lg">Learn more</span><span class="text-2xl font-light text-white transition-transform duration-300 ">+</span></button><div class="overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0"><p class="text-base leading-relaxed text-[#a0b0c0] sm:text-lg lg:leading-relaxed">Government projects like railways, bridges, and the Jal Jeevan Mission play a crucial role in shaping the future of our country. These initiatives strengthen connectivity, provide vital resources, and uplift entire regions, ensuring sustainable growth and better living standards for communities across the nation.</p></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">The Jankal Group is actively involved in key government projects, including railways, bridges, and the Jal Jeevan Mission, contributing to national infrastructure and development.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Government building" loading="lazy" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/government.avif"/></div></div></div></div></div></div></section><section class="sticky top-0 z-40 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-t-2xl bg-[#1a2a3a] lg:rounded-t-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">4</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Manufacturing</h2></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">We committed to producing high-quality construction materials and solutions.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Manufacturing facility" loading="lazy" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/manufacturing.avif"/></div></div></div></div></div></div></section></div>
+</section><div class="home-sectors relative bg-[#F5F4F0]"><section class="sticky top-0 z-10 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#1a2a3a] lg:rounded-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">1</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Residential</h2></div></div><div class="mt-8 border-t border-[#3a4a5a] pt-6 lg:mt-12"><button class="flex w-full items-center justify-between text-left transition-all duration-300"><span class="text-base font-normal text-white sm:text-lg">Learn more</span><span class="text-2xl font-light text-white transition-transform duration-300 ">+</span></button><div class="overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0"><p class="text-base leading-relaxed text-[#a0b0c0] sm:text-lg lg:leading-relaxed">Our residential projects are meticulously designed to seamlessly integrate comfort, community, and creativity, forging vibrant neighbourhoods that instil a profound sense of belonging. Together, we are not simply constructing houses; we are fashioning a lifestyle that exalts the beauty of living well.</p></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">At Jankal Group, we firmly believe that home is more than just a place, it&#x27;s a sanctuary where life unfolds.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Residential project aerial view" loading="lazy" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/residential.avif"/></div></div></div></div></div></div></section><section class="sticky top-0 z-20 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#1a2a3a] lg:rounded-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">2</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Commercial</h2></div></div><div class="mt-8 border-t border-[#3a4a5a] pt-6 lg:mt-12"><button class="flex w-full items-center justify-between text-left transition-all duration-300"><span class="text-base font-normal text-white sm:text-lg">Learn more</span><span class="text-2xl font-light text-white transition-transform duration-300 ">+</span></button><div class="overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0"><p class="text-base leading-relaxed text-[#a0b0c0] sm:text-lg lg:leading-relaxed">Our commercial projects are designed to foster innovation, collaboration, and growth, creating environments that inspire productivity and connection. With a focus on sustainability and cutting-edge design, we aim to deliver exceptional spaces that  meet the needs of today.</p></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">We understand that commercial spaces are the backbone of thriving businesses and communities.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Modern commercial building with glass facade and warm golden lighting" loading="lazy" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/commercial-building.webp"/></div></div></div></div></div></div></section><section class="sticky top-0 z-30 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#1a2a3a] lg:rounded-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">3</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Government Works</h2></div></div><div class="mt-8 border-t border-[#3a4a5a] pt-6 lg:mt-12"><button class="flex w-full items-center justify-between text-left transition-all duration-300"><span class="text-base font-normal text-white sm:text-lg">Learn more</span><span class="text-2xl font-light text-white transition-transform duration-300 ">+</span></button><div class="overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0"><p class="text-base leading-relaxed text-[#a0b0c0] sm:text-lg lg:leading-relaxed">Government projects like railways, bridges, and the Jal Jeevan Mission play a crucial role in shaping the future of our country. These initiatives strengthen connectivity, provide vital resources, and uplift entire regions, ensuring sustainable growth and better living standards for communities across the nation.</p></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">The Jankal Group is actively involved in key government projects, including railways, bridges, and the Jal Jeevan Mission, contributing to national infrastructure and development.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Government building" loading="lazy" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/government.avif"/></div></div></div></div></div></div></section><section class="sticky top-0 z-40 w-full bg-transparent px-6 py-4 sm:px-12 lg:px-12 lg:py-6"><div class="relative mx-auto w-full overflow-hidden rounded-t-2xl bg-[#1a2a3a] lg:rounded-t-3xl shadow-2xl"><div class="px-8 py-12 opacity-0 sm:px-12 lg:px-16 lg:py-16"><div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8"><div class="lg:col-span-5"><div class="flex items-start gap-6 lg:gap-8"><span class="text-8xl font-light text-[#4a5a6a] sm:text-9xl lg:text-[180px] lg:leading-none">4</span><div class="flex flex-col"><h2 class="type-h2 mt-4 text-xl font-normal text-white sm:text-2xl lg:mt-8 lg:text-3xl">Manufacturing</h2></div></div></div><div class="flex flex-col lg:col-span-7"><div class="flex flex-col items-end"><div class="w-full max-w-[450px]"><p class="mb-6 text-lg font-normal leading-relaxed text-[#c5d0dc] sm:text-xl lg:mb-6 lg:text-xl lg:leading-relaxed">We committed to producing high-quality construction materials and solutions.</p></div><div class="relative aspect-4/3 w-full max-w-[450px] overflow-hidden rounded-xl"><img alt="Steel structure lit in warm gold at night" loading="lazy" decoding="async" data-nimg="fill" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/manufacturing-steel.webp"/></div></div></div></div></div></div></section></div>
 <footer class="jk-footer" id="site-footer-contact">
   <div class="jk-footer-wrap">
     <div class="jk-footer-grid">
@@ -1833,7 +1900,7 @@ footer.w-full > div{
   if (window.__jankalSiteNavBooted) return;
   window.__jankalSiteNavBooted = true;
 
-  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a><a href="/steller.html#virtual-tour">3 BHK Virtual Tours</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
+  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
 
   function markActive(menu){
     var path = location.pathname.replace(/\/$/, "") || "/";
@@ -2039,4 +2106,23 @@ footer.w-full > div{
 })();
 </script>
 
+<script id="vhero-script">
+(function(){
+  var hero=document.getElementById("home-hero"); if(!hero) return;
+  var center=hero.querySelector(".vhero__center"), root=document.documentElement, v=document.getElementById("vheroVideo");
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches, ticking=false;
+  function update(){
+    ticking=false;
+    var h=hero.offsetHeight||window.innerHeight, y=window.scrollY||window.pageYOffset, t=Math.min(Math.max(y/(h*0.55),0),1);
+    root.classList.toggle("vhero-top", t<0.6);
+    if(!reduce&&center){ center.style.opacity=String(1-t); center.style.transform="translateY("+(-t*40)+"px) scale("+(1-t*0.12)+")"; }
+    if(v){ if(y>h){ if(!v.paused) v.pause(); } else if(v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+  }
+  window.addEventListener("scroll",function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  window.addEventListener("resize",update);
+  update();
+  var sc=hero.querySelector(".vhero__scroll");
+  if(sc) sc.addEventListener("click",function(e){ e.preventDefault(); window.scrollTo({top:hero.offsetHeight,behavior:reduce?"auto":"smooth"}); });
+})();
+</script>
 </body></html>

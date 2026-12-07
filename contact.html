@@ -316,6 +316,10 @@ html.menu-lock body{padding-right:var(--menu-lock,0px)}
 .site-menu-links .site-menu-sub a:focus-visible{color:#D4AF37}
 .site-menu-sub .site-menu-group{border-bottom:none}
 .site-menu-sub .site-menu-sub{padding-left:1.15rem}
+/* site-menu-sub-hover: sub links turn gold on hover */
+.site-menu.open .site-menu-links .site-menu-sub a:hover,.site-menu.open .site-menu-links .site-menu-sub a:focus-visible{color:#D4AF37!important}
+/* site-menu-sub-fixed: nested Ongoing list stays open so Completed project never shifts under the cursor */
+.site-menu-sub .site-menu-sub{grid-template-rows:1fr!important;opacity:1!important;padding-bottom:.2rem!important}
 .site-menu-foot{
   margin:1.75rem 0 0;
   padding-top:1.25rem;
@@ -1115,7 +1119,24 @@ img{max-width:100%;display:block}
 .jk-footer-legal p{margin:0;white-space:nowrap}
 </style>
 
-<link rel="stylesheet" href="/assets/typography.css" id="jankal-type-sheet"/></head>
+<link rel="stylesheet" href="/assets/typography.css" id="jankal-type-sheet"/><style id="pg-hero-video-style">
+.pg-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:0;pointer-events:none}
+.contact-hero{min-height:100vh;min-height:100svh;height:100svh;isolation:isolate}
+.contact-hero .contact-hero-bg{z-index:1;background:linear-gradient(180deg,rgba(10,22,35,.32) 0%,rgba(10,22,35,.45) 48%,rgba(10,22,35,.85) 100%)!important}
+.contact-hero .contact-hero-inner{position:relative;z-index:2}
+</style>
+<style id="pgh-style">
+.pgh{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 3rem;color:#fff}
+.pgh-pre{font-size:.72rem!important;letter-spacing:.32em!important;text-transform:uppercase;color:#C9A26B;opacity:0;transform:translateY(10px);animation:pghIn 1s cubic-bezier(.22,1,.36,1) .3s forwards}
+.pgh h1.pgh-title{margin:.9rem 0 0!important;max-width:none!important;color:#fff!important;opacity:0;transform:translateY(16px) scale(.97);animation:pghIn 1.4s cubic-bezier(.22,1,.36,1) .5s forwards}
+.pgh-title em{font-style:italic;color:#C9A26B}
+.pgh-rule{display:block;width:0;height:1px;margin:1.4rem auto 1.2rem;background:#AF8344;animation:pghRule 1.2s cubic-bezier(.22,1,.36,1) 1.1s forwards}
+.pgh p.pgh-sub{margin:0 auto!important;max-width:36rem!important;font-weight:300!important;letter-spacing:.02em!important;color:#E8D3B5!important;opacity:0;transform:translateY(10px);animation:pghIn 1.1s cubic-bezier(.22,1,.36,1) 1.3s forwards}
+@keyframes pghIn{to{opacity:1;transform:none}}
+@keyframes pghRule{to{width:5rem}}
+@media (prefers-reduced-motion:reduce){.pgh-pre,.pgh h1.pgh-title,.pgh p.pgh-sub{animation:none;opacity:1;transform:none}.pgh-rule{animation:none;width:5rem}}
+</style>
+</head>
 <body>
 <header class="site-nav" id="siteNav" data-site-nav>
   <a class="site-nav-logo" href="/" aria-label="Jankal Group home">
@@ -1130,10 +1151,13 @@ img{max-width:100%;display:block}
 
 <main class="contact-main">
   <section class="contact-hero" aria-label="Contact hero">
+    <video class="pg-hero-video" muted playsinline autoplay loop preload="auto" poster="/assets/video/hero-waves-poster.jpg" data-desktop="/assets/video/hero-waves-1080.mp4" data-mobile="/assets/video/hero-waves-mobile.mp4" data-poster-mobile="/assets/video/hero-waves-poster-mobile.jpg" aria-hidden="true"></video>
     <div class="contact-hero-bg" aria-hidden="true"></div>
-    <div class="contact-hero-inner">
-      <h1 class="type-h1 contact-hero-brand">Contact Us</h1>
-      <p class="contact-hero-lead">Speak with our team about homes, sites, and partnerships across Karnataka.</p>
+    <div class="pgh">
+      <span class="pgh-pre">Get in touch</span>
+      <h1 class="type-h1 pgh-title">Contact <em>Us</em></h1>
+      <span class="pgh-rule" aria-hidden="true"></span>
+      <p class="pgh-sub">Speak with our team about homes, sites, and partnerships across Karnataka.</p>
     </div>
   </section>
 
@@ -1373,7 +1397,7 @@ img{max-width:100%;display:block}
   if (window.__jankalSiteNavBooted) return;
   window.__jankalSiteNavBooted = true;
 
-  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a><a href="/steller.html#virtual-tour">3 BHK Virtual Tours</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
+  var MENU_INNER = '<div class="site-menu-panel"><button class="site-menu-close" type="button" id="siteMenuClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><p class="site-menu-kicker">Navigate</p><nav class="site-menu-links" id="siteMenuLinks"><a href="/"><span class="site-menu-idx">01</span><span>Home</span></a><a href="/about/"><span class="site-menu-idx">02</span><span>About</span></a><div class="site-menu-group"><a class="site-menu-projects" href="/projects/"><span class="site-menu-idx">03</span><span>Projects</span></a><div class="site-menu-sub"><div class="site-menu-sub-clip"><div class="site-menu-group"><a class="site-menu-ongoing" href="/steller.html">Ongoing project</a><div class="site-menu-sub"><div class="site-menu-sub-clip"><a href="/steller.html">Stellar Heights</a></div></div></div><a href="/projects/">Completed project</a></div></div></div><a href="/careers/"><span class="site-menu-idx">04</span><span>Careers</span></a><a href="/contact.html"><span class="site-menu-idx">05</span><span>Contact</span></a></nav><p class="site-menu-foot">Jankal Group</p></div>';
 
   function markActive(menu){
     var path = location.pathname.replace(/\/$/, "") || "/";
@@ -1555,5 +1579,19 @@ img{max-width:100%;display:block}
 })();
 </script>
 
+<script id="pg-hero-video-script">
+(function(){
+  var vids=document.querySelectorAll(".pg-hero-video"); if(!vids.length) return;
+  var m=window.matchMedia("(max-width:760px)").matches;
+  vids.forEach(function(v){
+    if(m) v.poster=v.getAttribute("data-poster-mobile");
+    v.src=v.getAttribute(m?"data-mobile":"data-desktop");
+    var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){});
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var q=v.play(); if(q&&q.catch) q.catch(function(){}); } else v.pause(); }); }).observe(v);
+    }
+  });
+})();
+</script>
 </body>
 </html>
